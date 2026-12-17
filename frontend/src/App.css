@@ -1,21 +1,4 @@
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html, body, #root {
-  width: 100%;
-  min-height: 100%;
-}
-
-body {
-  background: #07111c;
-  color: #e5edf5;
-  font-family: "Segoe UI", Arial, sans-serif;
-}
-
 .control-center {
   display: flex;
   min-height: 100vh;
