@@ -1,4 +1,8 @@
 
+/* ========================================
+   MAIN LAYOUT
+======================================== */
+
 .control-center {
   display: flex;
   min-height: 100vh;
@@ -103,6 +107,10 @@
   animation: pulse 1.8s infinite;
 }
 
+/* ========================================
+   MAIN AREA AND TOPBAR
+======================================== */
+
 .main-area {
   min-width: 0;
   flex: 1;
@@ -146,6 +154,10 @@
 .system-indicator .pulse-dot {
   margin-right: 7px;
 }
+
+/* ========================================
+   HERO PANEL
+======================================== */
 
 .hero-panel {
   display: flex;
@@ -201,6 +213,10 @@
   background: #123a32;
 }
 
+/* ========================================
+   METRICS
+======================================== */
+
 .metrics-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -247,10 +263,25 @@
   font-size: 10px;
 }
 
-.green-value { color: #51dfb0 !important; }
-.cyan-value { color: #48cfe3 !important; }
-.red-value { color: #ff7781 !important; }
-.warning-value { color: #f5b75e !important; }
+.green-value {
+  color: #51dfb0 !important;
+}
+
+.cyan-value {
+  color: #48cfe3 !important;
+}
+
+.red-value {
+  color: #ff7781 !important;
+}
+
+.warning-value {
+  color: #f5b75e !important;
+}
+
+/* ========================================
+   MAIN GRID AND PANELS
+======================================== */
 
 .main-grid {
   display: grid;
@@ -282,7 +313,9 @@
   margin-right: 6px;
 }
 
-/* MICROGRID NETWORK */
+/* ========================================
+   MICROGRID NETWORK
+======================================== */
 
 .network-stage {
   height: 365px;
@@ -398,10 +431,25 @@
   font-size: 8px;
 }
 
-.node-north { left: 9%; top: 11%; }
-.node-east { right: 9%; top: 11%; }
-.node-west { left: 9%; bottom: 11%; }
-.node-south { right: 9%; bottom: 11%; }
+.node-north {
+  left: 9%;
+  top: 11%;
+}
+
+.node-east {
+  right: 9%;
+  top: 11%;
+}
+
+.node-west {
+  left: 9%;
+  bottom: 11%;
+}
+
+.node-south {
+  right: 9%;
+  bottom: 11%;
+}
 
 .node-top {
   left: 50%;
@@ -447,11 +495,21 @@
   margin-right: 5px;
 }
 
-.legend-green { background: #50dfb0; }
-.legend-cyan { background: #48cfe3; }
-.legend-red { background: #ff7781; }
+.legend-green {
+  background: #50dfb0;
+}
 
-/* BATTERY */
+.legend-cyan {
+  background: #48cfe3;
+}
+
+.legend-red {
+  background: #ff7781;
+}
+
+/* ========================================
+   BATTERY
+======================================== */
 
 .battery-icon {
   color: #51dfb0;
@@ -550,7 +608,9 @@
   font-size: 17px;
 }
 
-/* DEVICE TELEMETRY */
+/* ========================================
+   DEVICE TELEMETRY
+======================================== */
 
 .device-details-panel {
   margin-bottom: 19px;
@@ -608,7 +668,9 @@
   font-size: 15px;
 }
 
-/* DEVICE TABLE */
+/* ========================================
+   DEVICE TABLE
+======================================== */
 
 .devices-panel,
 .event-panel {
@@ -727,7 +789,9 @@
   margin-top: 13px;
 }
 
-/* EVENT TIMELINE */
+/* ========================================
+   EVENT TIMELINE
+======================================== */
 
 .timeline-event {
   display: flex;
@@ -749,10 +813,21 @@
   flex-shrink: 0;
 }
 
-.green-dot { background: #4ee0b0; }
-.cyan-dot { background: #49cfe4; }
-.warning-dot { background: #f5bd63; }
-.red-dot { background: #ff7882; }
+.green-dot {
+  background: #4ee0b0;
+}
+
+.cyan-dot {
+  background: #49cfe4;
+}
+
+.warning-dot {
+  background: #f5bd63;
+}
+
+.red-dot {
+  background: #ff7882;
+}
 
 .timeline-event div {
   flex: 1;
@@ -785,13 +860,129 @@ footer {
   padding: 5px 0 15px;
 }
 
-/* ANIMATIONS */
+/* ========================================
+   MAP PANEL
+======================================== */
+
+.microgrid-map-panel {
+  margin-top: 24px;
+  padding: 22px;
+  background: #0d1b2a;
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  border-radius: 16px;
+}
+
+.map-heading {
+  margin-bottom: 18px;
+}
+
+.map-heading h2 {
+  color: #e6f1f7;
+  font-size: 18px;
+  margin-bottom: 6px;
+}
+
+.map-heading p {
+  color: #8da4b8;
+  font-size: 13px;
+}
+
+/* MAP STATUS LEGEND */
+
+.map-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 16px;
+  color: #b8c7d6;
+  font-size: 12px;
+}
+
+.map-legend span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.legend-dot.charging {
+  background: #16c784;
+}
+
+.legend-dot.discharging {
+  background: #f5a623;
+}
+
+.legend-dot.idle {
+  background: #94a3b8;
+}
+
+.legend-dot.fault {
+  background: #ef4444;
+}
+
+/* MAP FILTER BUTTONS */
+
+.map-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.map-filters button {
+  padding: 8px 16px;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  border-radius: 8px;
+  background: #13263a;
+  color: #b8c7d6;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.map-filters button:hover {
+  border-color: #16c784;
+  color: #ffffff;
+}
+
+.map-filters button.active {
+  background: #16a37b;
+  color: #ffffff;
+  border-color: #16a37b;
+}
+
+/* MAP DISPLAY */
+
+.microgrid-map {
+  width: 100%;
+  height: 420px;
+  border-radius: 12px;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.custom-map-marker {
+  background: transparent;
+  border: none;
+}
+
+/* ========================================
+   ANIMATIONS
+======================================== */
 
 @keyframes pulse {
   0%, 100% {
     opacity: 1;
     box-shadow: 0 0 10px #45e0ae;
   }
+
   50% {
     opacity: 0.4;
     box-shadow: 0 0 2px #45e0ae;
@@ -805,27 +996,49 @@ footer {
 }
 
 @keyframes nodeFloat {
-  0%, 100% { margin-top: 0; }
-  50% { margin-top: -5px; }
+  0%, 100% {
+    margin-top: 0;
+  }
+
+  50% {
+    margin-top: -5px;
+  }
 }
 
 @keyframes coreGlow {
-  from { box-shadow: 0 0 15px #36d1e522; }
-  to { box-shadow: 0 0 38px #36d1e577; }
+  from {
+    box-shadow: 0 0 15px #36d1e522;
+  }
+
+  to {
+    box-shadow: 0 0 38px #36d1e577;
+  }
 }
 
 @keyframes faultPulse {
-  from { box-shadow: 0 0 5px #ff596655; }
-  to { box-shadow: 0 0 25px #ff5966aa; }
+  from {
+    box-shadow: 0 0 5px #ff596655;
+  }
+
+  to {
+    box-shadow: 0 0 25px #ff5966aa;
+  }
 }
 
 @keyframes batteryGlow {
-  from { filter: brightness(0.9); }
-  to { filter: brightness(1.2); }
+  from {
+    filter: brightness(0.9);
+  }
+
+  to {
+    filter: brightness(1.2);
+  }
 }
 
 @keyframes gridMove {
-  to { background-position: 28px 28px; }
+  to {
+    background-position: 28px 28px;
+  }
 }
 
 @keyframes eventAppear {
@@ -833,13 +1046,16 @@ footer {
     opacity: 0;
     transform: translateY(8px);
   }
+
   to {
     opacity: 1;
     transform: translateY(0);
   }
 }
 
-/* RESPONSIVE DESIGN */
+/* ========================================
+   RESPONSIVE DESIGN
+======================================== */
 
 @media (max-width: 1100px) {
   .metrics-grid {
@@ -921,13 +1137,36 @@ footer {
     width: 100%;
   }
 
+  .microgrid-map {
+    height: 320px;
+  }
+
+  .microgrid-map-panel {
+    padding: 14px;
+  }
+
+  .map-legend {
+    gap: 12px;
+    font-size: 11px;
+  }
+
+  .map-filters button {
+    padding: 8px 13px;
+  }
+
   footer {
     flex-direction: column;
   }
 }
 
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;

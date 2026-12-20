@@ -11,6 +11,7 @@ import BatteryPanel from "./components/BatteryPanel.jsx";
 import DeviceDetails from "./components/DeviceDetails.jsx";
 import DeviceIntelligence from "./components/DeviceIntelligence.jsx";
 import EventTimeline from "./components/EventTimeline.jsx";
+import MicrogridMap from "./components/MicrogridMap.jsx";
 
 import {
   initialDevices,
@@ -90,6 +91,7 @@ function App() {
 
           <BatteryPanel storm={storm} />
         </section>
+        <MicrogridMap storm={storm} onSelectDevice={selectDevice}/>
 
         <DeviceDetails
           selectedNode={selectedNode}
