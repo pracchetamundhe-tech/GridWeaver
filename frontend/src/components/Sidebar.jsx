@@ -1,3 +1,4 @@
+import { NavLink } from "react-router-dom";
 
 function Sidebar({ storm }) {
   return (
@@ -13,11 +14,12 @@ function Sidebar({ storm }) {
       <p className="side-heading">CONTROL SYSTEM</p>
 
       <nav className="navigation">
-        <a className="selected" href="#overview">◈ &nbsp; Overview</a>
-        <a href="#network">⌘ &nbsp; Grid Network</a>
-        <a href="#batteries">▣ &nbsp; Battery Systems</a>
-        <a href="#devices">▦ &nbsp; IoT Devices</a>
-        <a href="#events">◷ &nbsp; Event Timeline</a>
+        <NavLink to="/" end>◈ &nbsp; Overview</NavLink>
+        <NavLink to="/network">⌘ &nbsp; Grid Network</NavLink>
+        <NavLink to="/batteries">▣ &nbsp; Battery Systems</NavLink>
+        <NavLink to="/devices">▦ &nbsp; IoT Devices</NavLink>
+        <NavLink to="/events">◷ &nbsp; Events & Alerts</NavLink>
+        <NavLink to="/analytics">◉ &nbsp; Energy Analytics</NavLink>
       </nav>
 
       <div className="sidebar-status">

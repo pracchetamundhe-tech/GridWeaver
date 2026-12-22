@@ -76,7 +76,7 @@
 }
 
 .navigation a:hover,
-.navigation a.selected {
+.navigation a.active {
   color: #54e5b8;
   background: #15352f;
 }

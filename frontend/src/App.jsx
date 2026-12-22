@@ -1,24 +1,24 @@
 
 import { useState } from "react";
+import { Routes, Route, Navigate } from "react-router-dom";
 import "./App.css";
 
 import Sidebar from "./components/Sidebar.jsx";
 import Topbar from "./components/Topbar.jsx";
-import HeroPanel from "./components/HeroPanel.jsx";
-import MetricsGrid from "./components/MetricsGrid.jsx";
-import NetworkPanel from "./components/NetworkPanel.jsx";
-import BatteryPanel from "./components/BatteryPanel.jsx";
-import DeviceDetails from "./components/DeviceDetails.jsx";
-import DeviceIntelligence from "./components/DeviceIntelligence.jsx";
-import EventTimeline from "./components/EventTimeline.jsx";
-import MicrogridMap from "./components/MicrogridMap.jsx";
+
+import Overview from "./pages/Overview.jsx";
+import GridNetwork from "./pages/GridNetwork.jsx";
+import BatterySystems from "./pages/BatterySystems.jsx";
+import IoTDevices from "./pages/IOTDevices.jsx";
+import EventsAlerts from "./pages/EventsAlerts.jsx";
+import EnergyAnalytics from "./pages/EnergyAnalytics.jsx";
+
 
 import {
   initialDevices,
   nodeDetails,
   deviceNodeNames,
 } from "./data/devices.js";
-
 
 function App() {
   const [storm, setStorm] = useState(false);
@@ -75,39 +75,75 @@ function App() {
     <div className={`control-center ${storm ? "storm-mode" : ""}`}>
       <Sidebar storm={storm} />
 
-      <main className="main-area" id="overview">
+      <main className="main-area">
         <Topbar storm={storm} />
 
-        <HeroPanel storm={storm} setStorm={setStorm} />
-
-        <MetricsGrid storm={storm} />
-
-        <section className="main-grid">
-          <NetworkPanel
-            storm={storm}
-            selectedNode={selectedNode}
-            setSelectedNode={setSelectedNode}
+        <Routes>
+          <Route
+            path="/"
+            element={
+              <Overview
+                storm={storm}
+                setStorm={setStorm}
+                selectedNode={selectedNode}
+                setSelectedNode={setSelectedNode}
+                selectedDetails={selectedDetails}
+                closeDetails={closeDetails}
+                filteredDevices={filteredDevices}
+                searchTerm={searchTerm}
+                setSearchTerm={setSearchTerm}
+                statusFilter={statusFilter}
+                setStatusFilter={setStatusFilter}
+                selectDevice={selectDevice}
+              />
+            }
           />
+          <Route
+  path="/network"
+  element={
+    <GridNetwork
+      storm={storm}
+      selectedNode={selectedNode}
+      setSelectedNode={setSelectedNode}
+      selectedDetails={selectedDetails}
+      closeDetails={closeDetails}
+      selectDevice={selectDevice}
+    />
 
-          <BatteryPanel storm={storm} />
-        </section>
-        <MicrogridMap storm={storm} onSelectDevice={selectDevice}/>
-
-        <DeviceDetails
-          selectedNode={selectedNode}
-          selectedDetails={selectedDetails}
-          closeDetails={closeDetails}
-        />
-        <DeviceIntelligence
-  filteredDevices={filteredDevices}
-  searchTerm={searchTerm}
-  setSearchTerm={setSearchTerm}
-  statusFilter={statusFilter}
-  setStatusFilter={setStatusFilter}
-  selectDevice={selectDevice}
+  }
 />
-        
-        <EventTimeline storm={storm} />
+      <Route
+  path="/batteries"
+  element={<BatterySystems storm={storm} />}
+/>
+      <Route
+  path="/devices"
+  element={
+    <IoTDevices
+      filteredDevices={filteredDevices}
+      searchTerm={searchTerm}
+      setSearchTerm={setSearchTerm}
+      statusFilter={statusFilter}
+      setStatusFilter={setStatusFilter}
+      selectDevice={selectDevice}
+      selectedNode={selectedNode}
+      selectedDetails={selectedDetails}
+      closeDetails={closeDetails}
+    />
+  }
+/>
+      <Route
+  path="/events"
+  element={<EventsAlerts storm={storm} />}
+/>
+
+      <Route
+  path="/analytics"
+  element={<EnergyAnalytics storm={storm} />}
+/>
+
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
 
         <footer>
           GRIDWEAVER · DIGITAL TWIN MICROGRID ENGINE
