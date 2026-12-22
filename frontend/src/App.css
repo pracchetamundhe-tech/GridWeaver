@@ -887,8 +887,6 @@ footer {
   font-size: 13px;
 }
 
-/* MAP STATUS LEGEND */
-
 .map-legend {
   display: flex;
   flex-wrap: wrap;
@@ -927,8 +925,6 @@ footer {
   background: #ef4444;
 }
 
-/* MAP FILTER BUTTONS */
-
 .map-filters {
   display: flex;
   flex-wrap: wrap;
@@ -957,8 +953,6 @@ footer {
   color: #ffffff;
   border-color: #16a37b;
 }
-
-/* MAP DISPLAY */
 
 .microgrid-map {
   width: 100%;
@@ -1067,31 +1061,46 @@ footer {
   }
 }
 
+/* TABLET AND MOBILE */
+
 @media (max-width: 700px) {
   .control-center {
     flex-direction: column;
+    width: 100%;
   }
 
   .sidebar {
     width: 100%;
+    min-width: 0;
     min-height: auto;
+    padding: 16px;
   }
 
   .brand {
-    margin-bottom: 25px;
+    margin-bottom: 18px;
   }
 
   .navigation {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 7px;
+  }
+
+  .navigation a {
+    padding: 11px 8px;
+    font-size: 11px;
+    text-align: center;
+    min-width: 0;
   }
 
   .sidebar-status {
-    margin-top: 20px;
+    margin-top: 15px;
   }
 
   .main-area {
-    padding: 16px;
+    width: 100%;
+    min-width: 0;
+    padding: 14px;
   }
 
   .topbar,
@@ -1102,6 +1111,32 @@ footer {
 
   .topbar h1 {
     font-size: 20px;
+  }
+
+  .system-indicator {
+    white-space: normal;
+  }
+
+  .hero-panel {
+    padding: 18px;
+  }
+
+  .hero-panel h2 {
+    font-size: 18px;
+  }
+
+  .metrics-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
+  .metric {
+    padding: 13px;
+    min-width: 0;
+  }
+
+  .metric > strong {
+    font-size: 22px;
   }
 
   .network-stage {
@@ -1119,13 +1154,14 @@ footer {
   }
 
   .device-row {
-    grid-template-columns: 0.7fr 1.2fr 0.7fr 0.8fr;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 5px;
     font-size: 8px;
+    overflow-wrap: anywhere;
   }
 
   .details-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .device-controls {
@@ -1156,6 +1192,58 @@ footer {
 
   footer {
     flex-direction: column;
+  }
+
+  .panel {
+    padding: 14px;
+    min-width: 0;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 400px) {
+  .main-area {
+    padding: 10px;
+  }
+
+  .sidebar {
+    padding: 12px;
+  }
+
+  .navigation a {
+    font-size: 10px;
+    padding: 10px 5px;
+  }
+
+  .metric {
+    padding: 10px;
+  }
+
+  .metric > strong {
+    font-size: 19px;
+  }
+
+  .network-stage {
+    height: 280px;
+  }
+
+  .grid-node {
+    width: 75px;
+    min-height: 52px;
+  }
+
+  .core-node {
+    width: 105px;
+    height: 85px;
+  }
+
+  .panel {
+    padding: 11px;
+  }
+
+  .device-row {
+    font-size: 7px;
   }
 }
 
