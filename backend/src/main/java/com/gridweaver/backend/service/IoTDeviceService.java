@@ -1,6 +1,7 @@
 
 package com.gridweaver.backend.service;
 
+import com.gridweaver.backend.model.BatteryState;
 import com.gridweaver.backend.model.IoTDevice;
 import org.springframework.stereotype.Service;
 
@@ -11,8 +12,11 @@ import java.util.List;
 public class IoTDeviceService {
 
     private final List<IoTDevice> devices = new ArrayList<>();
+    private final BatteryStateMachine batteryStateMachine;
 
-    public IoTDeviceService() {
+    public IoTDeviceService(BatteryStateMachine batteryStateMachine) {
+        this.batteryStateMachine = batteryStateMachine;
+
         devices.add(new IoTDevice("SOL-01", "Solar Array North", "Solar", "Charging", 18.4, "ONLINE"));
         devices.add(new IoTDevice("BAT-02", "Battery Storage East", "Battery", "Discharging", 12.2, "ONLINE"));
         devices.add(new IoTDevice("SOL-03", "Solar Array West", "Solar", "Charging", 14.8, "ONLINE"));
@@ -23,11 +27,81 @@ public class IoTDeviceService {
         return devices;
     }
 
-    public IoTDevice updateDeviceStatus(String deviceId, String status, double powerOutput) {
+    public IoTDevice updateDeviceStatus(
+            String deviceId, String status, double powerOutput) {
+
         for (IoTDevice device : devices) {
             if (device.getDeviceId().equals(deviceId)) {
                 device.setStatus(status);
                 device.setPowerOutput(powerOutput);
+                return device;
+            }
+        }
+
+        return null;
+    }
+
+    // Change battery state
+    public IoTDevice transitionBatteryState(
+            String deviceId, BatteryState nextState) {
+
+        for (IoTDevice device : devices) {
+            if (device.getDeviceId().equals(deviceId)) {
+
+                if (!device.getType().equalsIgnoreCase("Battery")) {
+                    throw new IllegalArgumentException(
+                            "This device is not a battery."
+                    );
+                }
+
+                BatteryState currentState =
+                        BatteryState.valueOf(
+                                device.getStatus().toUpperCase()
+                        );
+
+                BatteryState updatedState =
+                        batteryStateMachine.transition(
+                                currentState, nextState
+                        );
+
+                device.setStatus(
+                        updatedState.name().charAt(0)
+                        + updatedState.name().substring(1).toLowerCase()
+                );
+
+                return device;
+            }
+        }
+
+        return null;
+    }
+
+    // Reset faulty battery
+    public IoTDevice resetBattery(String deviceId) {
+
+        for (IoTDevice device : devices) {
+
+            if (device.getDeviceId().equals(deviceId)) {
+
+                if (!device.getType().equalsIgnoreCase("Battery")) {
+                    throw new IllegalArgumentException(
+                            "This device is not a battery."
+                    );
+                }
+
+                BatteryState currentState =
+                        BatteryState.valueOf(
+                                device.getStatus().toUpperCase()
+                        );
+
+                BatteryState resetState =
+                        batteryStateMachine.reset(currentState);
+
+                device.setStatus(
+                        resetState.name().charAt(0)
+                        + resetState.name().substring(1).toLowerCase()
+                );
+
                 return device;
             }
         }
